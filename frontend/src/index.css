@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   SPENDWISE — DEEP GREEN LUXURY THEME
+   All colors: #0A1F1C / #0D3A35 / #276152 / #B1B7AB / #FBF6F0
+   Zero purple. Zero violet. Zero indigo.
+   ===================================================== */
+
+:root {
+  --bg:          #0A1F1C;
+  --card:        #0D3A35;
+  --card2:       #276152;
+  --sage:        #B1B7AB;
+  --cream:       #FBF6F0;
+  --muted:       #6E7A72;
+  --green:       #34d399;
+  --red:         #f43f5e;
+  --orange:      #f97316;
+  --border:      rgba(177, 183, 171, 0.25);
+  --glow:        0 8px 40px rgba(13, 58, 53, 0.45);
+  --glow-lg:     0 12px 50px rgba(13, 58, 53, 0.65);
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: #0A1F1C;
+  }
+
+  body {
+    background-color: #0A1F1C;
+    color: #FBF6F0;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: #FBF6F0;
+  }
+
+  /* Override browser default input/select styles */
+  input, textarea, select {
+    color-scheme: dark;
+  }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0A1F1C; }
+::-webkit-scrollbar-thumb {
+  background: #276152;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: #B1B7AB; }
+
+/* ─── Glass card utility ─── */
+.sw-glass {
+  background: rgba(13, 58, 53, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(177, 183, 171, 0.22);
+}
+
+/* Keep old class working too */
+.spendwise-glass {
+  background: rgba(13, 58, 53, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(177, 183, 171, 0.22);
+}
+
+/* ─── Primary gradient button ─── */
+.sw-btn {
+  background: linear-gradient(135deg, #276152 0%, #0D3A35 100%);
+  transition: opacity 0.2s ease, transform 0.15s ease,
+              box-shadow 0.2s ease;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  color: #FBF6F0;
+}
+.sw-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(13, 58, 53, 0.55);
+}
+.sw-btn:active { transform: translateY(0px); }
+
+/* Keep old class name working */
+.spendwise-btn-gradient {
+  background: linear-gradient(135deg, #276152 0%, #0D3A35 100%);
+  transition: opacity 0.2s ease, transform 0.15s ease,
+              box-shadow 0.2s ease;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  color: #FBF6F0;
+}
+.spendwise-btn-gradient:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(13, 58, 53, 0.55);
+}
+.spendwise-btn-gradient:active { transform: translateY(0px); }
+
+/* ─── Mobile container ─── */
+.mobile-container-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #061412;   /* slightly darker outer bg — pure green-black */
+}
+
+.mobile-card-frame {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background-color: #0A1F1C;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.7);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ─── Bottom nav glass ─── */
+.nav-glass {
+  background: rgba(10, 31, 28, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(177, 183, 171, 0.18);
+}
+
+/* ─── Card with glow ─── */
+.sw-card {
+  background-color: #0D3A35;
+  border: 1px solid rgba(177, 183, 171, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 8px 40px rgba(13, 58, 53, 0.35);
+}
+
+/* ─── Animations ─── */
+@keyframes softPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.88; transform: scale(0.98); }
+}
+.animate-glow-pulse {
+  animation: softPulse 3s infinite ease-in-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.animate-slide-up {
+  animation: slideUp 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ─── Date / Month input dark styling ─── */
+input[type="date"],
+input[type="month"] {
+  background-color: #0A1F1C;
+  border-color: rgba(177, 183, 171, 0.25);
+  color: #FBF6F0;
+  color-scheme: dark;
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7) sepia(1) saturate(0.5) hue-rotate(100deg);
+  cursor: pointer;
+}
